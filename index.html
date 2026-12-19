@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=DotGothic16&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1.4.0">
+<link rel="stylesheet" href="style.css?v=1.5.0">
 </head>
 <body>
 
@@ -18,6 +18,7 @@
 <!-- ===================== 認証 ===================== -->
 <main id="authView" class="auth" hidden>
   <div class="auth-card">
+    <p class="auth-ver">バージョン <span class="app-version"></span></p>
     <h1 class="brand"><span class="ball" aria-hidden="true"></span><span>ボール管制塔<span class="brand-sub">～タスク管理</span></span></h1>
     <p class="auth-lead">締め切りと、いま誰がボールを持っているか。全部の便を、ひとつの案内板で見張ります。</p>
 
@@ -103,6 +104,9 @@
         <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>管制塔の実況を聞く
       </button>
       <button class="icon-btn" type="button" data-open="help" aria-label="使い方">？</button>
+      <button class="icon-btn" type="button" data-open="password" aria-label="パスワード変更" title="パスワード変更">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></g></svg>
+      </button>
       <button class="icon-btn" type="button" data-open="settings" aria-label="設定">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></g></svg>
       </button>
@@ -410,6 +414,10 @@
     </label>
     <p class="hint">選んだモデルが使えない時は、汎用の最新モデルに自動で切り替わります。<span id="modelInfo"></span></p>
 
+    <div class="row-btns" id="accountBox">
+      <button type="button" class="btn ghost" data-open="password">パスワードを変更</button>
+    </div>
+
     <div class="backup" id="backupBox">
       <button type="button" class="btn ghost" id="btnBackup">Googleドライブにバックアップ</button>
       <span id="backupResult" class="hint"></span>
@@ -421,6 +429,29 @@
       <span class="spacer"></span>
       <button type="button" class="btn ghost" data-close>閉じる</button>
       <button type="submit" class="btn primary">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ===================== ダイアログ：パスワード変更 ===================== -->
+<dialog id="pwDialog" class="dlg">
+  <form id="pwForm" novalidate>
+    <h2>パスワードの変更</h2>
+    <p class="dlg-sub">今のパスワードを確かめてから、新しいパスワードに切り替えます。</p>
+    <label class="field">現在のパスワード
+      <span class="pw"><input type="password" name="currentPassword" autocomplete="current-password" required><button type="button" class="eye" aria-label="パスワードを表示" aria-pressed="false"></button></span>
+    </label>
+    <label class="field">新しいパスワード（英字と数字を含む8文字以上）
+      <span class="pw"><input type="password" name="newPassword" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="パスワードを表示" aria-pressed="false"></button></span>
+    </label>
+    <label class="field">新しいパスワード（確認）
+      <span class="pw"><input type="password" name="confirmPassword" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="パスワードを表示" aria-pressed="false"></button></span>
+    </label>
+    <p class="form-msg" role="alert"></p>
+    <div class="dlg-actions">
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" data-close>やめる</button>
+      <button type="submit" class="btn primary">変更する</button>
     </div>
   </form>
 </dialog>
@@ -438,6 +469,7 @@
       <li><b>着陸させる</b>終わったら「着陸」。+50 XP、締め切りに間に合えばさらに +30 XP と着陸映像。</li>
       <li><b>工程表で日程を見る</b>「工程表」に切り替えると、ミッションが横長のバーで並びます。バーをドラッグすると日程ごと移動、右端で締め切り、左端で開始日を変えられます。</li>
       <li><b>実況を聞く</b>上の「管制塔の実況を聞く」で、AI管制官がいまの状況を読み上げます。</li>
+      <li><b>パスワードを変える</b>上の鍵のボタン（または「設定」の「パスワードを変更」）から、いつでも新しいパスワードに変えられます。</li>
     </ol>
     <h3>案内板の表示</h3>
     <dl class="legend">
@@ -477,7 +509,7 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="config.js?v=1.4.0"></script>
-<script src="app.js?v=1.4.0"></script>
+<script src="config.js?v=1.5.0"></script>
+<script src="app.js?v=1.5.0"></script>
 </body>
 </html>

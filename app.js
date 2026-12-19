@@ -2006,7 +2006,46 @@
     $('#pingResult').textContent = '';
     $('#backupResult').textContent = '';
     $('#backupBox').hidden = !state.token || $('#appView').hidden;
+    $('#accountBox').hidden = !state.token || $('#appView').hidden;
     d.showModal();
+  }
+
+  /* ---------------- パスワード変更（ログイン中いつでも） ---------------- */
+  function openPassword() {
+    if (!state.token) { showAuth('login'); return; }
+    const sd = $('#settingsDialog');
+    if (sd.open) sd.close();
+    const d = $('#pwDialog');
+    const f = $('#pwForm');
+    f.reset();
+    formMsg(f, '');
+    $$('.pw input', f).forEach(i => { i.type = 'password'; });
+    $$('.eye', f).forEach(b => b.setAttribute('aria-pressed', 'false'));
+    if (!d.open) d.showModal();
+    setTimeout(() => f.elements.currentPassword.focus(), 50);
+  }
+
+  async function submitPassword(e) {
+    e.preventDefault();
+    const f = e.currentTarget;
+    const cur = f.elements.currentPassword.value;
+    const next = f.elements.newPassword.value;
+    if (!cur) { formMsg(f, '現在のパスワードを入力してください。'); return; }
+    if (next !== f.elements.confirmPassword.value) { formMsg(f, '確認用のパスワードが一致しません。'); return; }
+    if (next.length < 8 || !/[A-Za-z]/.test(next) || !/\d/.test(next)) { formMsg(f, '英字と数字を含む8文字以上にしてください。'); return; }
+    if (cur === next) { formMsg(f, '今のパスワードとは別のパスワードにしてください。'); return; }
+    formMsg(f, '');
+    setBusy(f, true);
+    try {
+      const r = await api('changePassword', { currentPassword: cur, newPassword: next });
+      if (r.user) state.user = r.user;
+      f.reset();
+      $('#pwDialog').close();
+      toast('パスワードを変更しました。次回から新しいパスワードでログインしてください。');
+    } catch (err) {
+      if (err.code === 'AUTH') { $('#pwDialog').close(); return; }
+      formMsg(f, String(err.message || '').replace('（仮パスワード）', ''));
+    } finally { setBusy(f, false); }
   }
 
   function saveSettings(e) {
@@ -2138,6 +2177,8 @@
 
     $$('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
     $$('[data-open="settings"]').forEach(b => b.addEventListener('click', openSettings));
+    $$('[data-open="password"]').forEach(b => b.addEventListener('click', openPassword));
+    $('#pwForm').addEventListener('submit', submitPassword);
     $$('[data-open="help"]').forEach(b => b.addEventListener('click', () => $('#helpDialog').showModal()));
     $$('[data-act="logout"]').forEach(b => b.addEventListener('click', logout));
 

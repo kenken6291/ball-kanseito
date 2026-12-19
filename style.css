@@ -149,6 +149,11 @@ body.has-bg .bg-veil { background: var(--veil); }
   padding: 28px 24px 18px;
   display: grid; gap: 18px;
 }
+.auth-ver {
+  justify-self: end; margin: -12px -8px -10px 0;
+  padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: .8rem; font-weight: 700; color: var(--muted); letter-spacing: .03em;
+}
 .auth-lead { margin: 0; color: var(--muted); font-size: .95rem; }
 .auth-form { display: grid; gap: 14px; }
 .auth-form h2 { font-size: 1.2rem; }
